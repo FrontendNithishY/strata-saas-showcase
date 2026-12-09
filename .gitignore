@@ -1,0 +1,25 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment
+.env*
+!.env.example
+
+# Impeccable runtime artifacts (keep PRODUCT.md, DESIGN.md, config.json, surfaces/, design.json)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# OS
+.DS_Store
+Thumbs.db

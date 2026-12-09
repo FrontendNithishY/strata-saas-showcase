@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T17:50:30Z",
+  "title": "Design System: Strata",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Signal Indigo",
+        "canonical": "#6366f1",
+        "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#c7d2fe"]
+      },
+      "ground-obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian Ground",
+        "canonical": "#09090b",
+        "tonalRamp": ["#09090b", "#111114", "#18181b", "#27272a", "#3f3f46", "#71717a", "#a1a1aa", "#fafafa"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero thesis headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Major landing section headings." },
+      "title": { "displayName": "Title", "purpose": "Card titles and modal headers." },
+      "body": { "displayName": "Body", "purpose": "Section copy and component descriptions." },
+      "label": { "displayName": "Label", "purpose": "Trace IDs, timings, and TSX code." }
+    },
+    "shadows": [
+      {
+        "name": "elevated-card",
+        "value": "0 14px 34px -12px rgba(0, 0, 0, 0.75)",
+        "purpose": "Lifted zinc surfaces for featured cards and pricing tiers."
+      },
+      {
+        "name": "modal-dialog",
+        "value": "0 24px 64px -12px rgba(0, 0, 0, 0.85)",
+        "purpose": "Open modal dialog elevation above backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button, card border, and interactive control state transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast monochrome primary CTA.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Start Free Trace</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #fafafa; color: #09090b; border: 1px solid #fafafa; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #e4e4e7; } .ds-btn-primary:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Indigo focal CTA for workbench and modal triggers.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Emit Trace Span</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #6366f1; color: #fafafa; border: 1px solid #6366f1; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: #5558e8; } .ds-btn-secondary:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "description": "Single-line telemetry status indicator with dot.",
+      "html": "<span class=\"ds-badge-success\"><span class=\"ds-badge-dot\"></span>200 OK · 14.2 MS</span>",
+      "css": ".ds-badge-success { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(4, 120, 87, 0.7); background: rgba(2, 44, 34, 0.7); color: #a7f3d0; font-size: 12px; font-weight: 500; white-space: nowrap; } .ds-badge-dot { width: 6px; height: 6px; border-radius: 9999px; background: #34d399; }"
+    },
+    {
+      "name": "Telemetry Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "Semantic article container with 1px hairline border.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Default Surface</h3><p class=\"ds-card-desc\">Baseline hairline container for dense trace summaries.</p></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 12px; background: #111114; border: 1px solid #27272a; color: #fafafa; } .ds-card:hover { border-color: #71717a; } .ds-card-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; } .ds-card-desc { margin: 0; font-size: 14px; color: #a1a1aa; line-height: 1.5; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Sticky dark top bar with primary links.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-brand\">Strata</span><nav class=\"ds-nav\"><a href=\"#telemetry\">Telemetry</a><a href=\"#components\">Components</a><a href=\"#plans\">Plans</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; background: rgba(9, 9, 11, 0.9); border-bottom: 1px solid #27272a; color: #fafafa; } .ds-brand { font-weight: 600; font-size: 16px; } .ds-nav { display: flex; gap: 24px; } .ds-nav a { color: #a1a1aa; font-size: 14px; font-weight: 500; text-decoration: none; } .ds-nav a:hover { color: #fafafa; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calibrated Workbench",
+    "overview": "Strata pairs obsidian-dark telemetry clarity with crisp 1px structural hairlines modeled on Vercel-grade developer tooling. Rather than hiding UI craft behind marketing abstractions, every surface uses the same typed Atomic Design primitives—Buttons, Badges, Cards, Modals, and a responsive Mobile Navigation Drawer—rendered against quiet neutral planes. High-contrast off-white ink carries reading hierarchy while saturated indigo and semantic status tones appear sparingly to mark interactive selections, live telemetry endpoints, and active states.",
+    "keyCharacteristics": [
+      "Continuous obsidian canvas (#09090B) divided by 1px hairline borders (#27272A)",
+      "Monochrome primary action (#FAFAFA on #09090B) paired with focused indigo (#6366F1) for active workbench controls",
+      "Strict tabular numerals (tabular-nums) and Geist Mono reserved exclusively for span IDs, latency timings, and TSX code snippets",
+      "Atomic hierarchy enforced cleanly across Atoms, Molecules, and Organisms"
+    ],
+    "rules": [
+      {
+        "name": "The Hairline Boundary Rule",
+        "body": "Containers define separation through 1px borders (#27272A) and subtle tonal steps (#09090B -> #111114 -> #18181B) rather than heavy drop shadows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Monospace Rule",
+        "body": "Geist Mono is used strictly for trace IDs, latency timings, HTTP/DB attributes, and TSX code lines—never as decorative eyebrow labels above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Standard panels and default cards carry zero shadow; depth signals modal focus or featured tier emphasis.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce tabular-nums on every latency metric, price, and counter.",
+      "Do keep Badge pills single-line (whitespace-nowrap) with high-contrast tinted borders.",
+      "Do return keyboard focus to the triggering element whenever Modal or MobileNavDrawer closes."
+    ],
+    "donts": [
+      "Don't place eyebrow or kicker labels above headings; let each heading carry its own weight.",
+      "Don't nest Card components inside another bordered card container.",
+      "Don't use gradient text, hard offset shadows, or one-sided accent borders."
+    ]
+  }
+}
